@@ -1,0 +1,110 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { useEffect, useRef, useState } from 'react';
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+セマンティックトークン `--ds-motion-duration-*` と `--ds-motion-easing-*` の一覧です。
+TypeScript からは `tokens.motion.duration.fast` / `tokens.motion.easing.standard`
+のように参照します。
+
+export const DURATIONS = [
+  { token: 'instant', ms: 100, note: 'マイクロインタラクション。状態切り替え。' },
+  { token: 'fast', ms: 180, note: 'ホバー / プレス。短い UI 反応。' },
+  { token: 'medium', ms: 260, note: 'パネルの開閉 / 中規模アニメーション。' },
+  { token: 'slow', ms: 400, note: 'ページ遷移など長めの動き。' },
+];
+
+export const EASINGS = [
+  { token: 'standard', value: 'cubic-bezier(0.2, 0, 0, 1)', note: '一般的なイン/アウト用。' },
+  { token: 'enter', value: 'cubic-bezier(0, 0, 0, 1)', note: '画面に入る要素 (decelerate)。' },
+  { token: 'exit', value: 'cubic-bezier(0.4, 0, 1, 1)', note: '画面から消える要素 (accelerate)。' },
+  { token: 'emphasised', value: 'cubic-bezier(0.3, 0.7, 0, 1)', note: '強調したいトランジション。' },
+];
+
+export const Demo = ({ duration, easing }) => {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const id = setInterval(() => setOn((v) => !v), Math.max(duration * 2.5, 800));
+    return () => clearInterval(id);
+  }, [duration]);
+  return (
+    <div
+      style={{
+        width: 200,
+        height: 24,
+        background: 'var(--ds-color-background-neutral-subtle-default)',
+        borderRadius: 'var(--ds-radius-full)',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: 4,
+          left: 4,
+          width: 16,
+          height: 16,
+          borderRadius: 'var(--ds-radius-full)',
+          background: 'var(--ds-color-background-brand-bold-default)',
+          transform: on ? 'translateX(176px)' : 'translateX(0)',
+          transition: `transform ${duration}ms ${easing}`,
+        }}
+      />
+    </div>
+  );
+};
+
+## Duration
+
+<table style={{ borderCollapse: 'collapse', width: '100%' }}>
+  <thead>
+    <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default)' }}>
+      <th style={{ padding: '12px 8px', width: 120 }}>Token</th>
+      <th style={{ padding: '12px 8px', width: 280 }}>CSS variable</th>
+      <th style={{ padding: '12px 8px', width: 100 }}>Value</th>
+      <th style={{ padding: '12px 8px' }}>Use</th>
+      <th style={{ padding: '12px 8px' }}>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    {DURATIONS.map((row) => (
+      <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default)' }}>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace' }}>{row.token}</td>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)' }}>{`--ds-motion-duration-${row.token}`}</td>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)' }}>{row.ms}ms</td>
+        <td style={{ padding: '14px 8px' }}>{row.note}</td>
+        <td style={{ padding: '14px 8px' }}>
+          <Demo duration={row.ms} easing="cubic-bezier(0.2, 0, 0, 1)" />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Easing
+
+<table style={{ borderCollapse: 'collapse', width: '100%' }}>
+  <thead>
+    <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default)' }}>
+      <th style={{ padding: '12px 8px', width: 140 }}>Token</th>
+      <th style={{ padding: '12px 8px', width: 280 }}>Curve</th>
+      <th style={{ padding: '12px 8px' }}>Use</th>
+      <th style={{ padding: '12px 8px' }}>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    {EASINGS.map((row) => (
+      <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default)' }}>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace' }}>{row.token}</td>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)', fontSize: 12 }}>{row.value}</td>
+        <td style={{ padding: '14px 8px' }}>{row.note}</td>
+        <td style={{ padding: '14px 8px' }}>
+          <Demo duration={480} easing={row.value} />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

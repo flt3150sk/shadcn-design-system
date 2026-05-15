@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Z-Index" />
+
+# Z-Index
+
+セマンティックトークン `--ds-zIndex-*` のレイヤー一覧です。
+重なり順を競合させないために、生の数値を書かずに必ずこのトークンを参照してください。
+
+export const LAYERS = [
+  { token: 'base', value: 0, note: 'ベース。明示的に積み重ねたいときの起点。' },
+  { token: 'card', value: 10, note: 'カード・隆起した小要素。' },
+  { token: 'navigation', value: 100, note: '上部・サイドのグローバルナビ。' },
+  { token: 'sticky', value: 200, note: 'スティッキーヘッダー / ツールバー。' },
+  { token: 'blanket', value: 500, note: '画面全体を覆う背景 (モーダル背後など)。' },
+  { token: 'dialog', value: 600, note: 'モーダルダイアログ本体。' },
+  { token: 'flag', value: 700, note: 'トースト / フラッグ通知。' },
+  { token: 'spotlight', value: 800, note: 'スポットライト・オンボーディング。' },
+  { token: 'modal', value: 900, note: 'ロック付きモーダル。最前面操作。' },
+  { token: 'tooltip', value: 1000, note: 'ツールチップ。常に最上位。' },
+];
+
+<table style={{ borderCollapse: 'collapse', width: '100%' }}>
+  <thead>
+    <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default)' }}>
+      <th style={{ padding: '12px 8px', width: 160 }}>Token</th>
+      <th style={{ padding: '12px 8px', width: 240 }}>CSS variable</th>
+      <th style={{ padding: '12px 8px', width: 80 }}>z-index</th>
+      <th style={{ padding: '12px 8px' }}>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    {LAYERS.map((row) => (
+      <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default)' }}>
+        <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace' }}>{row.token}</td>
+        <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)' }}>{`--ds-zIndex-${row.token}`}</td>
+        <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)' }}>{row.value}</td>
+        <td style={{ padding: '12px 8px' }}>{row.note}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

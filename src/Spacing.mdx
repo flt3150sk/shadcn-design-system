@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+セマンティックトークン `--ds-space-*` の一覧です。
+プリミティブ (`--ds-palette-space-*`) と同じステップを公開しています。
+TypeScript からは `tokens.space['200']` のように参照します。
+
+export const SCALE = [
+  { token: '0', px: 0 },
+  { token: '025', px: 2 },
+  { token: '050', px: 4 },
+  { token: '075', px: 6 },
+  { token: '100', px: 8 },
+  { token: '150', px: 12 },
+  { token: '200', px: 16 },
+  { token: '250', px: 20 },
+  { token: '300', px: 24 },
+  { token: '400', px: 32 },
+  { token: '500', px: 40 },
+  { token: '600', px: 48 },
+  { token: '800', px: 64 },
+  { token: '1000', px: 80 },
+  { token: '1200', px: 96 },
+  { token: '1600', px: 128 },
+];
+
+export const NEGATIVE = [
+  { token: 'negative.025', px: -2 },
+  { token: 'negative.050', px: -4 },
+  { token: 'negative.075', px: -6 },
+  { token: 'negative.100', px: -8 },
+  { token: 'negative.150', px: -12 },
+  { token: 'negative.200', px: -16 },
+];
+
+export const SpacingTable = ({ rows }) => (
+  <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+    <thead>
+      <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default, #e5e7eb)' }}>
+        <th style={{ padding: '12px 8px', width: 160 }}>Token</th>
+        <th style={{ padding: '12px 8px', width: 240 }}>CSS variable</th>
+        <th style={{ padding: '12px 8px', width: 80 }}>px</th>
+        <th style={{ padding: '12px 8px' }}>Preview</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => {
+        const cssVar = `--ds-space-${row.token.replace('.', '-')}`;
+        return (
+          <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default, #f1f5f9)' }}>
+            <td style={{ padding: '10px 8px', fontFamily: 'ui-monospace, monospace' }}>{row.token}</td>
+            <td style={{ padding: '10px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle, #6b7280)' }}>{cssVar}</td>
+            <td style={{ padding: '10px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle, #6b7280)' }}>{row.px}</td>
+            <td style={{ padding: '10px 8px' }}>
+              <div
+                style={{
+                  width: Math.abs(row.px),
+                  height: 16,
+                  background: 'var(--ds-color-background-brand-bold-default, #0a0a0a)',
+                  borderRadius: 2,
+                }}
+                aria-label={`width ${row.px}px`}
+              />
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+);
+
+## Positive scale
+
+<SpacingTable rows={SCALE} />
+
+## Negative scale
+
+レイアウトの引き算用 (`margin-top: var(--ds-space-negative-100)` など)。
+
+<SpacingTable rows={NEGATIVE} />

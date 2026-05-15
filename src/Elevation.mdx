@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Elevation" />
+
+# Elevation
+
+サーフェスの階層感を表現する `--ds-elevation-surface-*` (色) と
+`--ds-elevation-shadow-*` (影) のセットです。
+TypeScript からは `tokens.elevation.surface.raised` /
+`tokens.elevation.shadow.overlay` のように参照します。
+
+export const LAYERS = [
+  { token: 'sunken', shadow: '--ds-elevation-shadow-sunken', surface: '--ds-elevation-surface-sunken', note: '凹んだサーフェス。コンテナの内側など。' },
+  { token: 'default', shadow: null, surface: '--ds-elevation-surface-default', note: 'ページの基本サーフェス。' },
+  { token: 'raised', shadow: '--ds-elevation-shadow-raised', surface: '--ds-elevation-surface-raised', note: 'カードや小さなコンテナ。' },
+  { token: 'overflow', shadow: '--ds-elevation-shadow-overflow', surface: '--ds-elevation-surface-raised', note: 'スクロールエッジ等、内容が外側に流れる場面。' },
+  { token: 'overlay', shadow: '--ds-elevation-shadow-overlay', surface: '--ds-elevation-surface-overlay', note: 'ポップオーバー / ダイアログ / メニュー。' },
+];
+
+<table style={{ borderCollapse: 'collapse', width: '100%' }}>
+  <thead>
+    <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default)' }}>
+      <th style={{ padding: '12px 8px', width: 120 }}>Layer</th>
+      <th style={{ padding: '12px 8px', width: 280 }}>CSS variables</th>
+      <th style={{ padding: '12px 8px' }}>Use</th>
+      <th style={{ padding: '12px 8px' }}>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    {LAYERS.map((row) => (
+      <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default)' }}>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace' }}>{row.token}</td>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)', fontSize: 12 }}>
+          {row.surface}<br />
+          {row.shadow || '—'}
+        </td>
+        <td style={{ padding: '14px 8px' }}>{row.note}</td>
+        <td style={{ padding: '24px 8px' }}>
+          <div
+            style={{
+              width: 120,
+              height: 64,
+              background: `var(${row.surface})`,
+              boxShadow: row.shadow ? `var(${row.shadow})` : 'none',
+              borderRadius: 'var(--ds-radius-medium)',
+              border: '1px solid var(--ds-color-border-default)',
+            }}
+          />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

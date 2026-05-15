@@ -1,0 +1,101 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Palette" />
+
+# Palette (Primitives)
+
+セマンティックトークンが参照するプリミティブカラーパレットです。
+OKLCH 空間で生成し、すべての色相で 50〜1000 の各段階が知覚的に
+近い明度になるよう調整しています。
+
+普段は [Colors](/?path=/docs/foundations-colors--docs) のセマンティック
+トークンを使い、これらのプリミティブはチャートのカテゴリ色や
+特殊な装飾用途で直接参照します。CSS では `var(--ds-palette-color-{hue}-{step})`
+の形式で利用できます。
+
+## Neutral
+
+<ColorPalette>
+  <ColorItem title="neutral 50–300"
+    colors={{
+      '50': 'var(--ds-palette-color-neutral-50)',
+      '100': 'var(--ds-palette-color-neutral-100)',
+      '200': 'var(--ds-palette-color-neutral-200)',
+      '300': 'var(--ds-palette-color-neutral-300)',
+    }}
+  />
+  <ColorItem title="neutral 400–700"
+    colors={{
+      '400': 'var(--ds-palette-color-neutral-400)',
+      '500': 'var(--ds-palette-color-neutral-500)',
+      '600': 'var(--ds-palette-color-neutral-600)',
+      '700': 'var(--ds-palette-color-neutral-700)',
+    }}
+  />
+  <ColorItem title="neutral 800–1000 / white & black"
+    colors={{
+      '800': 'var(--ds-palette-color-neutral-800)',
+      '900': 'var(--ds-palette-color-neutral-900)',
+      '1000': 'var(--ds-palette-color-neutral-1000)',
+      white: 'var(--ds-palette-color-white)',
+      black: 'var(--ds-palette-color-black)',
+    }}
+  />
+</ColorPalette>
+
+export const HUES = ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'blue', 'purple', 'magenta'];
+
+export const HueRow = ({ hue }) => (
+  <>
+    <ColorItem title={`${hue} 50–300`}
+      colors={{
+        '50': `var(--ds-palette-color-${hue}-50)`,
+        '100': `var(--ds-palette-color-${hue}-100)`,
+        '200': `var(--ds-palette-color-${hue}-200)`,
+        '300': `var(--ds-palette-color-${hue}-300)`,
+      }}
+    />
+    <ColorItem title={`${hue} 400–700`}
+      colors={{
+        '400': `var(--ds-palette-color-${hue}-400)`,
+        '500': `var(--ds-palette-color-${hue}-500)`,
+        '600': `var(--ds-palette-color-${hue}-600)`,
+        '700': `var(--ds-palette-color-${hue}-700)`,
+      }}
+    />
+    <ColorItem title={`${hue} 800–1000`}
+      colors={{
+        '800': `var(--ds-palette-color-${hue}-800)`,
+        '900': `var(--ds-palette-color-${hue}-900)`,
+        '1000': `var(--ds-palette-color-${hue}-1000)`,
+      }}
+    />
+  </>
+);
+
+## Red
+<ColorPalette><HueRow hue="red" /></ColorPalette>
+
+## Orange
+<ColorPalette><HueRow hue="orange" /></ColorPalette>
+
+## Yellow
+<ColorPalette><HueRow hue="yellow" /></ColorPalette>
+
+## Lime
+<ColorPalette><HueRow hue="lime" /></ColorPalette>
+
+## Green
+<ColorPalette><HueRow hue="green" /></ColorPalette>
+
+## Teal
+<ColorPalette><HueRow hue="teal" /></ColorPalette>
+
+## Blue
+<ColorPalette><HueRow hue="blue" /></ColorPalette>
+
+## Purple
+<ColorPalette><HueRow hue="purple" /></ColorPalette>
+
+## Magenta
+<ColorPalette><HueRow hue="magenta" /></ColorPalette>

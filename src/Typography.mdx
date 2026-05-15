@@ -1,0 +1,112 @@
+import { Meta, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+セマンティックトークン `--ds-font-*` で構成される文字サイズ・ウェイト・
+複合テキストスタイルの一覧です。
+TypeScript からは `tokens.font.body.medium` や `tokens.font.heading.large`
+のように参照します。
+
+## Sizes — Regular (400)
+
+<Typeset
+  fontFamily="var(--ds-font-family-sans)"
+  fontSizes={[11, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56]}
+  fontWeight={400}
+  sampleText="The quick brown fox jumps over the lazy dog — 素早い茶色の狐は怠け者の犬を飛び越える。"
+/>
+
+## Sizes — Medium (500)
+
+<Typeset
+  fontFamily="var(--ds-font-family-sans)"
+  fontSizes={[11, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56]}
+  fontWeight={500}
+  sampleText="The quick brown fox jumps over the lazy dog — 素早い茶色の狐は怠け者の犬を飛び越える。"
+/>
+
+## Sizes — Semibold (600)
+
+<Typeset
+  fontFamily="var(--ds-font-family-sans)"
+  fontSizes={[11, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56]}
+  fontWeight={600}
+  sampleText="The quick brown fox jumps over the lazy dog — 素早い茶色の狐は怠け者の犬を飛び越える。"
+/>
+
+## Sizes — Bold (700)
+
+<Typeset
+  fontFamily="var(--ds-font-family-sans)"
+  fontSizes={[11, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56]}
+  fontWeight={700}
+  sampleText="The quick brown fox jumps over the lazy dog — 素早い茶色の狐は怠け者の犬を飛び越える。"
+/>
+
+## Monospace
+
+<Typeset
+  fontFamily="var(--ds-font-family-mono)"
+  fontSizes={[12, 14, 16, 20]}
+  fontWeight={400}
+  sampleText="const tokens = { space: { '200': '16px' } }"
+/>
+
+## Composite styles
+
+export const COMPOSITES = [
+  { token: 'heading.xxlarge', size: 48, weight: 700, lineHeight: 64, sample: 'Heading XXL' },
+  { token: 'heading.xlarge', size: 32, weight: 600, lineHeight: 48, sample: 'Heading XL' },
+  { token: 'heading.large', size: 24, weight: 600, lineHeight: 40, sample: 'Heading large' },
+  { token: 'heading.medium', size: 20, weight: 600, lineHeight: 32, sample: 'Heading medium' },
+  { token: 'heading.small', size: 18, weight: 600, lineHeight: 28, sample: 'Heading small' },
+  { token: 'heading.xsmall', size: 16, weight: 600, lineHeight: 24, sample: 'Heading xsmall' },
+  { token: 'heading.xxsmall', size: 14, weight: 600, lineHeight: 20, sample: 'Heading xxsmall' },
+  { token: 'body.large', size: 16, weight: 400, lineHeight: 28, sample: 'Body large — descriptive paragraph text.' },
+  { token: 'body.medium', size: 14, weight: 400, lineHeight: 24, sample: 'Body medium — default body copy.' },
+  { token: 'body.small', size: 12, weight: 400, lineHeight: 20, sample: 'Body small — secondary information.' },
+  { token: 'ui.large', size: 16, weight: 500, lineHeight: 28, sample: 'UI large — control labels' },
+  { token: 'ui.medium', size: 14, weight: 500, lineHeight: 24, sample: 'UI medium — control labels' },
+  { token: 'ui.small', size: 12, weight: 500, lineHeight: 20, sample: 'UI small — control labels' },
+  { token: 'code.large', size: 16, weight: 400, lineHeight: 28, sample: 'const code = "large";' },
+  { token: 'code.medium', size: 14, weight: 400, lineHeight: 24, sample: 'const code = "medium";' },
+  { token: 'code.small', size: 12, weight: 400, lineHeight: 20, sample: 'const code = "small";' },
+];
+
+<table style={{ borderCollapse: 'collapse', width: '100%' }}>
+  <thead>
+    <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default, #e5e7eb)' }}>
+      <th style={{ padding: '12px 8px', width: 180 }}>Token</th>
+      <th style={{ padding: '12px 8px', width: 220 }}>size / weight / lh</th>
+      <th style={{ padding: '12px 8px' }}>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    {COMPOSITES.map((row) => {
+      const isMono = row.token.startsWith('code.');
+      return (
+        <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default, #f1f5f9)' }}>
+          <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace' }}>font.{row.token}</td>
+          <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle, #6b7280)' }}>
+            {row.size}px / {row.weight} / {row.lineHeight}px
+          </td>
+          <td style={{ padding: '12px 8px' }}>
+            <div
+              style={{
+                fontFamily: isMono ? 'var(--ds-font-family-mono)' : 'var(--ds-font-family-sans)',
+                fontSize: row.size,
+                fontWeight: row.weight,
+                lineHeight: `${row.lineHeight}px`,
+                color: 'var(--ds-color-text-default)',
+              }}
+            >
+              {row.sample}
+            </div>
+          </td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>

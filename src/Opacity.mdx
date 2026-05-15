@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Opacity" />
+
+# Opacity
+
+セマンティックトークン `--ds-opacity-*` の一覧です。
+TypeScript からは `tokens.opacity.disabled` のように参照します。
+
+export const OPACITY = [
+  { token: 'disabled', cssVar: '--ds-opacity-disabled', value: 0.4, note: '非活性 UI 全体に適用するベース。' },
+  { token: 'loading', cssVar: '--ds-opacity-loading', value: 0.6, note: '読み込み中の UI を弱めに見せる。' },
+  { token: 'hovered', cssVar: '--ds-opacity-hovered', value: 0.92, note: '画像・メディアのホバー減光。' },
+  { token: 'pressed', cssVar: '--ds-opacity-pressed', value: 0.85, note: '押し込みフィードバック。' },
+];
+
+<table style={{ borderCollapse: 'collapse', width: '100%' }}>
+  <thead>
+    <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default)' }}>
+      <th style={{ padding: '12px 8px', width: 140 }}>Token</th>
+      <th style={{ padding: '12px 8px', width: 220 }}>CSS variable</th>
+      <th style={{ padding: '12px 8px', width: 80 }}>value</th>
+      <th style={{ padding: '12px 8px' }}>Use</th>
+      <th style={{ padding: '12px 8px' }}>Preview</th>
+    </tr>
+  </thead>
+  <tbody>
+    {OPACITY.map((row) => (
+      <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default)' }}>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace' }}>{row.token}</td>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)' }}>{row.cssVar}</td>
+        <td style={{ padding: '14px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle)' }}>{row.value}</td>
+        <td style={{ padding: '14px 8px' }}>{row.note}</td>
+        <td style={{ padding: '14px 8px' }}>
+          <div
+            style={{
+              width: 96,
+              height: 48,
+              background: 'var(--ds-color-background-brand-bold-default)',
+              borderRadius: 'var(--ds-radius-medium)',
+              opacity: `var(${row.cssVar})`,
+            }}
+          />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

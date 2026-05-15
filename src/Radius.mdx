@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Radius" />
+
+# Radius
+
+セマンティックトークン `--ds-radius-*` の一覧です。
+TypeScript からは `tokens.radius.medium` のように参照します。
+
+export const RADII = [
+  { token: 'none', cssVar: '--ds-radius-none', px: 0 },
+  { token: 'xsmall', cssVar: '--ds-radius-xsmall', px: 2 },
+  { token: 'small', cssVar: '--ds-radius-small', px: 4 },
+  { token: 'medium', cssVar: '--ds-radius-medium', px: 8 },
+  { token: 'large', cssVar: '--ds-radius-large', px: 12 },
+  { token: 'xlarge', cssVar: '--ds-radius-xlarge', px: 16 },
+  { token: 'full', cssVar: '--ds-radius-full', px: '9999' },
+];
+
+export const RadiusTable = () => (
+  <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+    <thead>
+      <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--ds-color-border-default, #e5e7eb)' }}>
+        <th style={{ padding: '12px 8px', width: 140 }}>Token</th>
+        <th style={{ padding: '12px 8px', width: 200 }}>CSS variable</th>
+        <th style={{ padding: '12px 8px', width: 100 }}>px</th>
+        <th style={{ padding: '12px 8px' }}>Preview</th>
+      </tr>
+    </thead>
+    <tbody>
+      {RADII.map((row) => (
+        <tr key={row.token} style={{ borderBottom: '1px solid var(--ds-color-border-default, #f1f5f9)' }}>
+          <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace' }}>{row.token}</td>
+          <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle, #6b7280)' }}>{row.cssVar}</td>
+          <td style={{ padding: '12px 8px', fontFamily: 'ui-monospace, monospace', color: 'var(--ds-color-text-subtle, #6b7280)' }}>{row.px}</td>
+          <td style={{ padding: '12px 8px' }}>
+            <div
+              style={{
+                width: 80,
+                height: 56,
+                background: 'var(--ds-color-background-neutral-subtle-default)',
+                border: '1px solid var(--ds-color-border-default)',
+                borderRadius: `var(${row.cssVar})`,
+              }}
+              aria-label={`radius ${row.token}`}
+            />
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+<RadiusTable />

@@ -1,0 +1,408 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+vanilla-extract で定義したセマンティックカラートークン (`--ds-color-*`) と
+それを支えるプリミティブパレット (`--ds-palette-color-*`) の一覧です。
+ライト/ダークの切り替えは `<html class="dark">` または
+`<html data-theme="dark">` で行われます。
+プリミティブパレット単体の一覧は [Palette](/?path=/docs/foundations-palette--docs) を参照してください。
+
+## Text
+
+<ColorPalette>
+  <ColorItem title="color.text" subtitle="本文テキスト"
+    colors={{
+      default: 'var(--ds-color-text-default)',
+      subtle: 'var(--ds-color-text-subtle)',
+      subtlest: 'var(--ds-color-text-subtlest)',
+      disabled: 'var(--ds-color-text-disabled)',
+      inverse: 'var(--ds-color-text-inverse)',
+      selected: 'var(--ds-color-text-selected)',
+      brand: 'var(--ds-color-text-brand)',
+    }}
+  />
+  <ColorItem title="color.text — status" subtitle="状態系テキスト"
+    colors={{
+      danger: 'var(--ds-color-text-danger)',
+      warning: 'var(--ds-color-text-warning)',
+      success: 'var(--ds-color-text-success)',
+      discovery: 'var(--ds-color-text-discovery)',
+      information: 'var(--ds-color-text-information)',
+    }}
+  />
+  <ColorItem title="color.text.accent" subtitle="装飾的なアクセント (a)"
+    colors={{
+      red: 'var(--ds-color-text-accent-red)',
+      orange: 'var(--ds-color-text-accent-orange)',
+      yellow: 'var(--ds-color-text-accent-yellow)',
+      lime: 'var(--ds-color-text-accent-lime)',
+      green: 'var(--ds-color-text-accent-green)',
+    }}
+  />
+  <ColorItem title="color.text.accent" subtitle="装飾的なアクセント (b)"
+    colors={{
+      teal: 'var(--ds-color-text-accent-teal)',
+      blue: 'var(--ds-color-text-accent-blue)',
+      purple: 'var(--ds-color-text-accent-purple)',
+      magenta: 'var(--ds-color-text-accent-magenta)',
+      gray: 'var(--ds-color-text-accent-gray)',
+    }}
+  />
+</ColorPalette>
+
+## Link
+
+<ColorPalette>
+  <ColorItem title="color.link" subtitle="リンク 4 状態"
+    colors={{
+      default: 'var(--ds-color-link-default)',
+      hovered: 'var(--ds-color-link-hovered)',
+      pressed: 'var(--ds-color-link-pressed)',
+      visited: 'var(--ds-color-link-visited)',
+    }}
+  />
+</ColorPalette>
+
+## Icon
+
+<ColorPalette>
+  <ColorItem title="color.icon" subtitle="基本アイコン"
+    colors={{
+      default: 'var(--ds-color-icon-default)',
+      subtle: 'var(--ds-color-icon-subtle)',
+      subtlest: 'var(--ds-color-icon-subtlest)',
+      disabled: 'var(--ds-color-icon-disabled)',
+      inverse: 'var(--ds-color-icon-inverse)',
+      selected: 'var(--ds-color-icon-selected)',
+      brand: 'var(--ds-color-icon-brand)',
+    }}
+  />
+  <ColorItem title="color.icon — status" subtitle="状態系アイコン"
+    colors={{
+      danger: 'var(--ds-color-icon-danger)',
+      warning: 'var(--ds-color-icon-warning)',
+      success: 'var(--ds-color-icon-success)',
+      discovery: 'var(--ds-color-icon-discovery)',
+      information: 'var(--ds-color-icon-information)',
+    }}
+  />
+  <ColorItem title="color.icon.accent" subtitle="装飾的なアクセント (a)"
+    colors={{
+      red: 'var(--ds-color-icon-accent-red)',
+      orange: 'var(--ds-color-icon-accent-orange)',
+      yellow: 'var(--ds-color-icon-accent-yellow)',
+      lime: 'var(--ds-color-icon-accent-lime)',
+      green: 'var(--ds-color-icon-accent-green)',
+    }}
+  />
+  <ColorItem title="color.icon.accent" subtitle="装飾的なアクセント (b)"
+    colors={{
+      teal: 'var(--ds-color-icon-accent-teal)',
+      blue: 'var(--ds-color-icon-accent-blue)',
+      purple: 'var(--ds-color-icon-accent-purple)',
+      magenta: 'var(--ds-color-icon-accent-magenta)',
+      gray: 'var(--ds-color-icon-accent-gray)',
+    }}
+  />
+</ColorPalette>
+
+## Background — Neutral & Brand
+
+<ColorPalette>
+  <ColorItem title="color.background.neutral" subtitle="ニュートラル サーフェス"
+    colors={{
+      default: 'var(--ds-color-background-neutral-default)',
+      hovered: 'var(--ds-color-background-neutral-hovered)',
+      pressed: 'var(--ds-color-background-neutral-pressed)',
+      'subtle.default': 'var(--ds-color-background-neutral-subtle-default)',
+      'subtle.hovered': 'var(--ds-color-background-neutral-subtle-hovered)',
+      'bold.default': 'var(--ds-color-background-neutral-bold-default)',
+      'bold.hovered': 'var(--ds-color-background-neutral-bold-hovered)',
+    }}
+  />
+  <ColorItem title="color.background.brand" subtitle="ブランド アクション"
+    colors={{
+      default: 'var(--ds-color-background-brand-default)',
+      hovered: 'var(--ds-color-background-brand-hovered)',
+      pressed: 'var(--ds-color-background-brand-pressed)',
+      'subtle.default': 'var(--ds-color-background-brand-subtle-default)',
+      'bold.default': 'var(--ds-color-background-brand-bold-default)',
+      'bold.hovered': 'var(--ds-color-background-brand-bold-hovered)',
+    }}
+  />
+</ColorPalette>
+
+## Background — Status Tones
+
+<ColorPalette>
+  <ColorItem title="color.background.danger" subtitle="エラー / 危険"
+    colors={{
+      default: 'var(--ds-color-background-danger-default)',
+      hovered: 'var(--ds-color-background-danger-hovered)',
+      'subtle.default': 'var(--ds-color-background-danger-subtle-default)',
+      'bold.default': 'var(--ds-color-background-danger-bold-default)',
+      'bold.hovered': 'var(--ds-color-background-danger-bold-hovered)',
+    }}
+  />
+  <ColorItem title="color.background.warning" subtitle="警告"
+    colors={{
+      default: 'var(--ds-color-background-warning-default)',
+      hovered: 'var(--ds-color-background-warning-hovered)',
+      'subtle.default': 'var(--ds-color-background-warning-subtle-default)',
+      'bold.default': 'var(--ds-color-background-warning-bold-default)',
+      'bold.hovered': 'var(--ds-color-background-warning-bold-hovered)',
+    }}
+  />
+  <ColorItem title="color.background.success" subtitle="成功"
+    colors={{
+      default: 'var(--ds-color-background-success-default)',
+      hovered: 'var(--ds-color-background-success-hovered)',
+      'subtle.default': 'var(--ds-color-background-success-subtle-default)',
+      'bold.default': 'var(--ds-color-background-success-bold-default)',
+      'bold.hovered': 'var(--ds-color-background-success-bold-hovered)',
+    }}
+  />
+  <ColorItem title="color.background.discovery" subtitle="ディスカバリ / NEW"
+    colors={{
+      default: 'var(--ds-color-background-discovery-default)',
+      hovered: 'var(--ds-color-background-discovery-hovered)',
+      'subtle.default': 'var(--ds-color-background-discovery-subtle-default)',
+      'bold.default': 'var(--ds-color-background-discovery-bold-default)',
+      'bold.hovered': 'var(--ds-color-background-discovery-bold-hovered)',
+    }}
+  />
+  <ColorItem title="color.background.information" subtitle="情報"
+    colors={{
+      default: 'var(--ds-color-background-information-default)',
+      hovered: 'var(--ds-color-background-information-hovered)',
+      'subtle.default': 'var(--ds-color-background-information-subtle-default)',
+      'bold.default': 'var(--ds-color-background-information-bold-default)',
+      'bold.hovered': 'var(--ds-color-background-information-bold-hovered)',
+    }}
+  />
+</ColorPalette>
+
+## Background — Utility
+
+<ColorPalette>
+  <ColorItem title="color.background.selected" subtitle="選択状態"
+    colors={{
+      default: 'var(--ds-color-background-selected-default)',
+      hovered: 'var(--ds-color-background-selected-hovered)',
+      pressed: 'var(--ds-color-background-selected-pressed)',
+    }}
+  />
+  <ColorItem title="color.background.input" subtitle="フォーム入力"
+    colors={{
+      default: 'var(--ds-color-background-input-default)',
+      hovered: 'var(--ds-color-background-input-hovered)',
+      pressed: 'var(--ds-color-background-input-pressed)',
+    }}
+  />
+  <ColorItem title="color.background — others" subtitle="非活性 / オーバーレイ"
+    colors={{
+      disabled: 'var(--ds-color-background-disabled)',
+      'blanket.default': 'var(--ds-color-background-blanket-default)',
+      'blanket.danger': 'var(--ds-color-background-blanket-danger)',
+      'blanket.selected': 'var(--ds-color-background-blanket-selected)',
+    }}
+  />
+</ColorPalette>
+
+## Background — Accent (装飾)
+
+<ColorPalette>
+  <ColorItem title="accent.red"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-red-subtlest)',
+      subtler: 'var(--ds-color-background-accent-red-subtler)',
+      subtle: 'var(--ds-color-background-accent-red-subtle)',
+      bold: 'var(--ds-color-background-accent-red-bold)',
+    }}
+  />
+  <ColorItem title="accent.orange"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-orange-subtlest)',
+      subtler: 'var(--ds-color-background-accent-orange-subtler)',
+      subtle: 'var(--ds-color-background-accent-orange-subtle)',
+      bold: 'var(--ds-color-background-accent-orange-bold)',
+    }}
+  />
+  <ColorItem title="accent.yellow"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-yellow-subtlest)',
+      subtler: 'var(--ds-color-background-accent-yellow-subtler)',
+      subtle: 'var(--ds-color-background-accent-yellow-subtle)',
+      bold: 'var(--ds-color-background-accent-yellow-bold)',
+    }}
+  />
+  <ColorItem title="accent.lime"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-lime-subtlest)',
+      subtler: 'var(--ds-color-background-accent-lime-subtler)',
+      subtle: 'var(--ds-color-background-accent-lime-subtle)',
+      bold: 'var(--ds-color-background-accent-lime-bold)',
+    }}
+  />
+  <ColorItem title="accent.green"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-green-subtlest)',
+      subtler: 'var(--ds-color-background-accent-green-subtler)',
+      subtle: 'var(--ds-color-background-accent-green-subtle)',
+      bold: 'var(--ds-color-background-accent-green-bold)',
+    }}
+  />
+  <ColorItem title="accent.teal"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-teal-subtlest)',
+      subtler: 'var(--ds-color-background-accent-teal-subtler)',
+      subtle: 'var(--ds-color-background-accent-teal-subtle)',
+      bold: 'var(--ds-color-background-accent-teal-bold)',
+    }}
+  />
+  <ColorItem title="accent.blue"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-blue-subtlest)',
+      subtler: 'var(--ds-color-background-accent-blue-subtler)',
+      subtle: 'var(--ds-color-background-accent-blue-subtle)',
+      bold: 'var(--ds-color-background-accent-blue-bold)',
+    }}
+  />
+  <ColorItem title="accent.purple"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-purple-subtlest)',
+      subtler: 'var(--ds-color-background-accent-purple-subtler)',
+      subtle: 'var(--ds-color-background-accent-purple-subtle)',
+      bold: 'var(--ds-color-background-accent-purple-bold)',
+    }}
+  />
+  <ColorItem title="accent.magenta"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-magenta-subtlest)',
+      subtler: 'var(--ds-color-background-accent-magenta-subtler)',
+      subtle: 'var(--ds-color-background-accent-magenta-subtle)',
+      bold: 'var(--ds-color-background-accent-magenta-bold)',
+    }}
+  />
+  <ColorItem title="accent.gray"
+    colors={{
+      subtlest: 'var(--ds-color-background-accent-gray-subtlest)',
+      subtler: 'var(--ds-color-background-accent-gray-subtler)',
+      subtle: 'var(--ds-color-background-accent-gray-subtle)',
+      bold: 'var(--ds-color-background-accent-gray-bold)',
+    }}
+  />
+</ColorPalette>
+
+## Border
+
+<ColorPalette>
+  <ColorItem title="color.border" subtitle="基本ボーダー"
+    colors={{
+      default: 'var(--ds-color-border-default)',
+      bold: 'var(--ds-color-border-bold)',
+      focused: 'var(--ds-color-border-focused)',
+      inverse: 'var(--ds-color-border-inverse)',
+      disabled: 'var(--ds-color-border-disabled)',
+      selected: 'var(--ds-color-border-selected)',
+      input: 'var(--ds-color-border-input)',
+      brand: 'var(--ds-color-border-brand)',
+    }}
+  />
+  <ColorItem title="color.border — status" subtitle="状態系ボーダー"
+    colors={{
+      danger: 'var(--ds-color-border-danger)',
+      warning: 'var(--ds-color-border-warning)',
+      success: 'var(--ds-color-border-success)',
+      discovery: 'var(--ds-color-border-discovery)',
+      information: 'var(--ds-color-border-information)',
+    }}
+  />
+  <ColorItem title="color.border.accent" subtitle="装飾的なアクセント (a)"
+    colors={{
+      red: 'var(--ds-color-border-accent-red)',
+      orange: 'var(--ds-color-border-accent-orange)',
+      yellow: 'var(--ds-color-border-accent-yellow)',
+      lime: 'var(--ds-color-border-accent-lime)',
+      green: 'var(--ds-color-border-accent-green)',
+    }}
+  />
+  <ColorItem title="color.border.accent" subtitle="装飾的なアクセント (b)"
+    colors={{
+      teal: 'var(--ds-color-border-accent-teal)',
+      blue: 'var(--ds-color-border-accent-blue)',
+      purple: 'var(--ds-color-border-accent-purple)',
+      magenta: 'var(--ds-color-border-accent-magenta)',
+      gray: 'var(--ds-color-border-accent-gray)',
+    }}
+  />
+</ColorPalette>
+
+## Chart — Categorical (1〜12)
+
+<ColorPalette>
+  <ColorItem title="categorical 1–4"
+    colors={{
+      '1': 'var(--ds-color-chart-categorical-1-default)',
+      '2': 'var(--ds-color-chart-categorical-2-default)',
+      '3': 'var(--ds-color-chart-categorical-3-default)',
+      '4': 'var(--ds-color-chart-categorical-4-default)',
+    }}
+  />
+  <ColorItem title="categorical 5–8"
+    colors={{
+      '5': 'var(--ds-color-chart-categorical-5-default)',
+      '6': 'var(--ds-color-chart-categorical-6-default)',
+      '7': 'var(--ds-color-chart-categorical-7-default)',
+      '8': 'var(--ds-color-chart-categorical-8-default)',
+    }}
+  />
+  <ColorItem title="categorical 9–12"
+    colors={{
+      '9': 'var(--ds-color-chart-categorical-9-default)',
+      '10': 'var(--ds-color-chart-categorical-10-default)',
+      '11': 'var(--ds-color-chart-categorical-11-default)',
+      '12': 'var(--ds-color-chart-categorical-12-default)',
+    }}
+  />
+</ColorPalette>
+
+## Chart — Semantic
+
+<ColorPalette>
+  <ColorItem title="color.chart — tone"
+    colors={{
+      brand: 'var(--ds-color-chart-brand-default)',
+      danger: 'var(--ds-color-chart-danger-default)',
+      warning: 'var(--ds-color-chart-warning-default)',
+      success: 'var(--ds-color-chart-success-default)',
+      discovery: 'var(--ds-color-chart-discovery-default)',
+      information: 'var(--ds-color-chart-information-default)',
+      neutral: 'var(--ds-color-chart-neutral-default)',
+    }}
+  />
+</ColorPalette>
+
+## Surface & Other Utilities
+
+<ColorPalette>
+  <ColorItem title="elevation.surface" subtitle="サーフェス階層"
+    colors={{
+      default: 'var(--ds-elevation-surface-default)',
+      sunken: 'var(--ds-elevation-surface-sunken)',
+      raised: 'var(--ds-elevation-surface-raised)',
+      overlay: 'var(--ds-elevation-surface-overlay)',
+    }}
+  />
+  <ColorItem title="color.interaction / skeleton"
+    colors={{
+      'interaction.hovered': 'var(--ds-color-interaction-hovered)',
+      'interaction.pressed': 'var(--ds-color-interaction-pressed)',
+      'skeleton.default': 'var(--ds-color-skeleton-default)',
+      'skeleton.subtle': 'var(--ds-color-skeleton-subtle)',
+    }}
+  />
+</ColorPalette>
